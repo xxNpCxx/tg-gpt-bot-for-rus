@@ -1,12 +1,11 @@
 <?php
 
 
-namespace App\Telegram\Commands;
+namespace App\Services\Telegram\Commands;
 
 
 use Longman\TelegramBot\Commands\SystemCommand;
 use Longman\TelegramBot\Entities\ServerResponse;
-use Longman\TelegramBot\Request;
 
 class GenericmessageCommand extends SystemCommand
 {
