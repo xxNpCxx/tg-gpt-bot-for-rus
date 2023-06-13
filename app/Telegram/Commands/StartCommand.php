@@ -22,7 +22,8 @@ class StartCommand extends UserCommand
 
     public function execute(): ServerResponse
     {
-        return $this->replyToChat('Hello world! 👋');
+        info('StartCommand');
+        return $this->replyToChat('Hello world! '. $this->getMessage()->getText());
     }
 
 }
