@@ -1,11 +1,15 @@
 <?php
 
 
-namespace App\Services\Telegram\Commands;
+namespace App\Telegram\Commands;
 
+
+use App\Events\TelegramMessageHandled;
 
 use Longman\TelegramBot\Commands\SystemCommand;
 use Longman\TelegramBot\Entities\ServerResponse;
+use Longman\TelegramBot\Request;
+
 
 class GenericmessageCommand extends SystemCommand
 {
@@ -33,12 +37,7 @@ class GenericmessageCommand extends SystemCommand
     {
         $message = $this->getMessage();
 
-        /**
-         * Handle any kind of message here
-         */
-        info('GenericmessageCommand');
-        $message_text = $message->getText(true);
-
-        return $this->replyToChat($message_text);
+        TelegramMessageHandled::dispatch($message);
+        return  Request::emptyResponse();
     }
 }

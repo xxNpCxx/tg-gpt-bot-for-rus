@@ -41,18 +41,6 @@ class TelegramFetchCommand extends Command implements SignalableCommandInterface
             $options['allowed_updates'] = Str::of($allowedUpdates)->explode(',');
         }
 
-        TelegramLog::initialize(
-        // Main logger that handles all 'debug' and 'error' logs.
-            new Logger('telegram_bot', [
-                (new StreamHandler('/dev/stdout', Logger::DEBUG))->setFormatter(new LineFormatter(null, null, true)),
-                (new StreamHandler('/dev/stderr', Logger::ERROR))->setFormatter(new LineFormatter(null, null, true)),
-            ]),
-            // Updates logger for raw updates.
-            new Logger('telegram_bot_updates', [
-                (new StreamHandler('/dev/stdout', Logger::INFO))->setFormatter(new LineFormatter('%message%' . PHP_EOL)),
-            ])
-        );
-
         /** @noinspection DuplicatedCode */
         $this->info("Start fetching updates...\n<comment>(Exit with Ctrl + C)</comment>");
 

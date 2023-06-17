@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\Services\Telegram\Commands;
+namespace App\Telegram\Commands;
 
 
 use Longman\TelegramBot\Commands\UserCommand;
