@@ -21,6 +21,7 @@ services:
         volumes:
             - '.:/var/www/html'
             - './docker/8.2/php.ini:/etc/php/8.2/cli/conf.d/99-sail.ini'
+            - './docker/8.2/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf'
         networks:
             - sail
         depends_on:
