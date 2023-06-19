@@ -71,9 +71,9 @@ return [
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
         ],
-        'openai' => [
+        'rusgpt-msg' => [
             'driver' => 'daily',
-            'path' => storage_path('logs/openai.log'),
+            'path' => storage_path('logs/rusgpt-msg.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
         ],
