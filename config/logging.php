@@ -66,13 +66,13 @@ return [
         ],
 
         'telegram' => [
-            'driver' => 'single',
+            'driver' => 'daily',
             'path' => storage_path('logs/telegram.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,
         ],
         'openai' => [
-            'driver' => 'single',
+            'driver' => 'daily',
             'path' => storage_path('logs/openai.log'),
             'level' => env('LOG_LEVEL', 'debug'),
             'replace_placeholders' => true,

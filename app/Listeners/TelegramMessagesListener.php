@@ -31,12 +31,14 @@ class TelegramMessagesListener
 
        $result = \OpenAI\Laravel\Facades\OpenAI::chat()->create(['model' => 'gpt-3.5-turbo', 'messages' => [['role'=>'user','content'=>$message_text]], "max_tokens" => 1000]);
 
-        Log::channel('openai')->info('{result}', [
-                'usage' => $result->usage,
-                'model' => $result->model,
-                'reason' => $result->choices[0]->finishReason,
-            ]
-        );
+        Log::channel('rusgpt-msg')->info([
+            'from' => $event->message->getFrom()->getUsername(),
+            'msg10'=> $event->message->getText(),
+            'reason' => $result->choices[0]->finishReason,
+            'promptTokens' => $result->usage->promptTokens,
+            'totalTokens' => $result->usage->totalTokens,
+            'model' => $result->model,
+        ]);
 
 
         Request::sendMessage([
