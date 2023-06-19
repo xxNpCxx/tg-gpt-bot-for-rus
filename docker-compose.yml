@@ -22,8 +22,8 @@ services:
             - '.:/var/www/html'
             - './docker/8.2/php.ini:/etc/php/8.2/cli/conf.d/99-sail.ini'
             - './docker/8.2/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf'
-            - './storage/logs/supervisord:/var/log/supervisord:rw'
-            - './storage/logs/openai.log:/var/log/openai:rw'
+            - './storage/logs/supervisord/:/var/log/supervisord/:rw'
+            - './storage/logs/openai.log:/var/log/openai.log:rw'
             - './storage/logs/telegram.log:/var/log/telegram.log:rw'
         networks:
             - sail
