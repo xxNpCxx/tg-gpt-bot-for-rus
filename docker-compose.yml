@@ -22,6 +22,7 @@ services:
             - '.:/var/www/html'
             - './docker/8.2/php.ini:/etc/php/8.2/cli/conf.d/99-sail.ini'
             - './docker/8.2/supervisord.conf:/etc/supervisor/conf.d/supervisord.conf'
+            - './storage/logs/supervisord:/var/log/supervisor/supervisord:rw'
         networks:
             - sail
         depends_on:
