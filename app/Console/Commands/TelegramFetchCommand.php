@@ -31,7 +31,7 @@ class TelegramFetchCommand extends Command implements SignalableCommandInterface
         $this->callSilent('telegram:delete-webhook');
 
         $options = [
-            'timeout' => 30
+            'timeout' => 5
         ];
 
         // allowed_updates
@@ -44,33 +44,17 @@ class TelegramFetchCommand extends Command implements SignalableCommandInterface
         /** @noinspection DuplicatedCode */
         $this->info("Start fetching updates...\n<comment>(Exit with Ctrl + C)</comment>");
 
-        if ($this->childPid = pcntl_fork()) {
-            // Parent process
-
-            while (true) {
-
-                if ($this->shallExit) {
-                    exec('kill -9 ' . $this->childPid);
-                    break;
-                }
-
-            }
-
-        } else {
-            // Child process
-
             while (true) {
 
                 $response = rescue(fn() => $bot->handleGetUpdates($options));
 
                 if ($response !== null && ! $response->isOk()) {
                     $this->error($response->getDescription());
-                    $this->shallExit = true;
+                    exit(1);
                 }
 
             }
 
-        }
     }
 
     public function getSubscribedSignals(): array
