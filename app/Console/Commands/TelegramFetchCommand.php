@@ -65,6 +65,7 @@ class TelegramFetchCommand extends Command implements SignalableCommandInterface
 
                 if ($response !== null && ! $response->isOk()) {
                     $this->error($response->getDescription());
+                    exit(1);
                 }
 
             }
