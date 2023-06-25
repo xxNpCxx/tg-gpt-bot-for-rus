@@ -10,7 +10,9 @@ use Longman\TelegramBot\Request;
 use Longman\TelegramBot\Telegram;
 use Symfony\Component\Console\Input\InputArgument;
 
-
+/**
+ * Имеет смысл только при выключенном rusgpt:fetch
+ */
 class TelegramCompareUpdates extends Command
 {
 
