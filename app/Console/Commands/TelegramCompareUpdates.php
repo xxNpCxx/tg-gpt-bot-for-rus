@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Longman\TelegramBot\Exception\TelegramException;
 use Longman\TelegramBot\Request;
 use Longman\TelegramBot\Telegram;
+use Symfony\Component\Console\Input\InputArgument;
 
 
 class TelegramCompareUpdates extends Command
@@ -58,8 +59,9 @@ class TelegramCompareUpdates extends Command
     protected function configure()
     {
         $this
-            ->addOption('limit', 'l', null, ' Лимит . По умолчанию "100" максимум)')
-            ->addOption('offset', 'o', null, ' Старт с какого обновления ( 1 первый )');
+            ->addArgument('limit', InputArgument::OPTIONAL,' Лимит ."100" максимум)',100)
+            ->addArgument('offset', InputArgument::OPTIONAL,'Старт с какого обновления ( 1 первый )',1)
+        ;
     }
 
 }
