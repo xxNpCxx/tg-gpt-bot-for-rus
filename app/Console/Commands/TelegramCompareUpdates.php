@@ -24,8 +24,8 @@ class TelegramCompareUpdates extends Command
     public function handle(): void
     {
 
-        $limit = (int)$this->option('limit') ?? 100;
-        $offset = (int)$this->option('offset') ?? 1;
+        $limit = (int)$this->argument('limit');
+        $offset = (int)$this->argument('offset');
         $this->info("Пробуем получить обновления -limit=$limit -offset=$offset ... ");
 
 
