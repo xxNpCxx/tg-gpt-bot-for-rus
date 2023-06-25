@@ -45,6 +45,11 @@ class TelegramCompareUpdates extends Command
             $this->info('Update['.$v['id'].'] does not processed.');
         }
 
+        $this->info('Полный список полученных id с telegram:');
+        $this->info(implode(' ; ',$tgIds));
+        $this->info('Полный список полученных id с rusgpt:');
+        $this->info(implode(' ; ',$rugptIds));
+
     }
 
 }
