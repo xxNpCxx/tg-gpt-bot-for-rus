@@ -35,6 +35,7 @@ class TelegramCompareUpdates extends Command
             throw new TelegramException($getUpdatesResponse->getDescription()??'Undefined error', $getUpdatesResponse->getErrorCode());
         }
         $updatesFromTelegram = $getUpdatesResponse->getRawData();
+        $this->info(print_r($updatesFromTelegram,true));
         $updatesFromRugpt = \Longman\TelegramBot\DB::selectTelegramUpdate();
 
         $tgIds = array_column($updatesFromTelegram,'update_id');
