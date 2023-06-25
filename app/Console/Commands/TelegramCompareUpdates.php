@@ -13,16 +13,14 @@ use Longman\TelegramBot\Telegram;
 class TelegramCompareUpdates extends Command
 {
 
-    protected $signature = 'rusgpt:compare-updates
-                                {--l|limit : Лимит . По умолчанию "100" максимум)}
-                                {--o|offset : С какого номера сообщения получать данные. По умолчанию "1" первое в наличии)}';
+    protected $signature = 'rusgpt:compare-updates';
 
     protected $description = 'Получает все доступные обновления от telegram и сравнивает с обработанными';
 
     /**
      * @throws TelegramException
      */
-    public function handle(Telegram $bot): void
+    public function handle(): void
     {
 
         $limit = (int)$this->option('limit') ?? 100;
@@ -50,6 +48,18 @@ class TelegramCompareUpdates extends Command
         $this->info('Полный список полученных id с rusgpt:');
         $this->info(implode(' ; ',$rugptIds));
 
+    }
+
+    /**
+     * Configure the console command.
+     *
+     * @return void
+     */
+    protected function configure()
+    {
+        $this
+            ->addOption('limit', 'l', null, ' Лимит . По умолчанию "100" максимум)')
+            ->addOption('offset', 'o', null, ' Старт с какого обновления ( 1 первый )');
     }
 
 }
