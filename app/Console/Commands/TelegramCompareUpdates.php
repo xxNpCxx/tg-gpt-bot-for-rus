@@ -36,24 +36,15 @@ class TelegramCompareUpdates extends Command
             throw new TelegramException($getUpdatesResponse->getDescription()??'Undefined error', $getUpdatesResponse->getErrorCode());
         }
         $updatesFromTelegram = $getUpdatesResponse->getRawData();
-        $missedUpdates = $this->selectMissedUpdates($updatesFromTelegram);
+        $updatesFromRugpt = \Longman\TelegramBot\DB::selectTelegramUpdate();
 
-        foreach ($missedUpdates as $update) {
-            $this->info('Update['.$update['id'].'] does not processed.');
+        $tgIds = array_column($updatesFromTelegram,'update_id');
+        $rugptIds = array_column($updatesFromRugpt,'id');
+        $diff = array_diff($tgIds,$rugptIds);
+        foreach ($diff as $k=>$v) {
+            $this->info('Update['.$v['id'].'] does not processed.');
         }
 
     }
 
-
-    private function selectMissedUpdates($array): array
-    {
-        $sql = '
-                SELECT *
-                FROM `bot_telegram_update`
-                WHERE id not in ('.implode(',',array_intersect_key($array, array_flip(['update_id']))).')
-                ORDER BY `id` DESC
-            ';
-        return DB::select($sql);
-
-    }
 }
