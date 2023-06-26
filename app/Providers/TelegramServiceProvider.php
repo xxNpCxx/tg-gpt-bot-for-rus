@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use Illuminate\Support\Facades\Log;
 use Longman\TelegramBot\Exception\TelegramException;
 use Longman\TelegramBot\Request;
 use Longman\TelegramBot\Telegram;
@@ -47,10 +48,13 @@ class TelegramServiceProvider extends \PhpTelegramBot\Laravel\TelegramServicePro
         $this->registerTelegramAdmins($bot);
 
         //Limitter
-        $limitterEnabled = config('telegram.bot.sequrity.limitter',true);
+        $limitterEnabled = config('telegram.sequrity.limitter',true);
+        Log::info('Trying to enable limitter...');
+        
         if($limitterEnabled){
-            $limitRateInSeconds = config('telegram.bot.sequrity.limit_rate',1);
+            $limitRateInSeconds = config('telegram.sequrity.limit_rate',1);
             $bot->enableLimiter(['interval'=>$limitRateInSeconds]);
+            Log::info('Limitter enabled with '. $limitRateInSeconds . 'interval');
         }
 
         $this->app->instance(Telegram::class, $bot);
