@@ -12,6 +12,7 @@ services:
         ports:
             - '${APP_PORT:-80}:80'
             - '${VITE_PORT:-5173}:${VITE_PORT:-5173}'
+            - '${SUPERVISOR_PORT:-9001}:${SUPERVISOR_PORT:-9001}'
         environment:
             WWWUSER: '${WWWUSER}'
             LARAVEL_SAIL: 1
