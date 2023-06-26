@@ -40,11 +40,10 @@ class TelegramMessagesListener
             'model' => $result->model,
         ]);
 
-        //TODO Привязать параметр split ( разбиение сообщений на чанки ) по формуле ( max_tokens_per_request*symbols_per_token/2 ) 2000*4/2 делим на 2 потому что предполагается половина токенов на вопрос и половина на ответ
-        $extras = ['split'=>8096];
+
         Request::sendMessage([
             'chat_id' => $message->getChat()->getId(),
-            'text' => $result->choices[0]->message->content,
-        ],$extras);
+            'text' => $result->choices[0]->message->content
+        ]);
     }
 }
