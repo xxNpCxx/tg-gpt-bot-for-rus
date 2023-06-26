@@ -8,7 +8,15 @@ return [
 
         'api_url' => env('TELEGRAM_API_URL'),
     ],
+    'sequrity' => [
+        'limitter' => env('TELEGRAM_SEQURITY_ENABLE_LIMITTER'),
+        'limit_rate' => env('TELEGRAM_SEQURITY_LIMIT_RATE'),
+    ],
 
-    'admins' => env('TELEGRAM_ADMINS', '')
+    'admins' => env('TELEGRAM_ADMINS', ''),
+
+    'providers' => [
+        App\Providers\TelegramServiceProvider::class
+    ]
 
 ];
