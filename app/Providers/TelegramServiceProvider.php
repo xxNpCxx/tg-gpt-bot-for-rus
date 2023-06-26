@@ -50,7 +50,7 @@ class TelegramServiceProvider extends \PhpTelegramBot\Laravel\TelegramServicePro
         //Limitter
         $limitterEnabled = config('telegram.sequrity.limitter',true);
         Log::info('Trying to enable limitter...');
-        
+
         if($limitterEnabled){
             $limitRateInSeconds = config('telegram.sequrity.limit_rate',1);
             $bot->enableLimiter(['interval'=>$limitRateInSeconds]);

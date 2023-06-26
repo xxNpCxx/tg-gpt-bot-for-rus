@@ -15,8 +15,4 @@ return [
 
     'admins' => env('TELEGRAM_ADMINS', ''),
 
-    'providers' => [
-        App\Providers\TelegramServiceProvider::class
-    ]
-
 ];
