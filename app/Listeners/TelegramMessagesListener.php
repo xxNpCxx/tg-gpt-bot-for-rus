@@ -29,7 +29,7 @@ class TelegramMessagesListener
         $message_text = $message->getText(true);
 
 
-       $result = \OpenAI\Laravel\Facades\OpenAI::chat()->create(['model' => 'gpt-3.5-turbo', 'messages' => [['role'=>'user','content'=>$message_text]], "max_tokens" => 1000]);
+       $result = \OpenAI\Laravel\Facades\OpenAI::chat()->create(['model' => 'gpt-3.5-turbo', 'messages' => [['role'=>'user','content'=>$message_text]], "max_tokens" => 2000]);
 
         Log::channel('rusgpt-msg')->info([
             'from' => $event->message->getFrom()->getUsername(),
