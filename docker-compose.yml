@@ -45,14 +45,6 @@ services:
             - './docker/mysql/my.cnf:/etc/my.cnf'
         networks:
             - sail
-        healthcheck:
-            test:
-                - CMD
-                - mysqladmin
-                - ping
-                - '-p${DB_PASSWORD}'
-            retries: 3
-            timeout: 5s
     redis:
         image: 'redis:alpine'
         ports:
@@ -61,13 +53,6 @@ services:
             - 'sail-redis:/data'
         networks:
             - sail
-        healthcheck:
-            test:
-                - CMD
-                - redis-cli
-                - ping
-            retries: 3
-            timeout: 5s
 networks:
     sail:
         driver: bridge
